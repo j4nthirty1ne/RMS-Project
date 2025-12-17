@@ -156,7 +156,7 @@ append_message_to_conversation(
 )
 ```
 
-### TypeScript (Dashboard)
+### TypeScript (Admin System)
 ```typescript
 // Old way:
 const messages = await supabase
@@ -215,8 +215,8 @@ DROP TABLE IF EXISTS messages;
 
 ## Testing
 
-1. **Send a message from bot** → Check dashboard chat (should appear)
-2. **Send a message from dashboard** → Check user receives it
+1. **Send a message from bot** → Check database (should appear in conversations table)
+2. **Send a message via bot API** → Check user receives it
 3. **Check conversation count** → Should be 1 per unique user
 4. **Check message count** → Messages should be in JSONB array
 

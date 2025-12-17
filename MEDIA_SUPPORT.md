@@ -16,15 +16,8 @@
 - Works for both regular messages and reports
 - File uploads in parallel with message saving
 
-### Dashboard (Next.js)
-✅ **Displays all media types:**
-- Text in chat bubbles
-- Images with inline preview
-- Videos with player controls
-- Audio player for voice messages
-- Document download links
-
-✅ **Storage:**
+### Storage
+✅ **Supabase Storage:**
 - Files organized in 'messages' and 'reports' folders
 - Files are automatically stored with unique names to avoid collisions
 - File URLs are retrievable for download/preview
@@ -56,9 +49,9 @@
    - Photos, videos, voice (chat)
    - Reports with any media type
 
-3. Check dashboard:
-   - Media displays inline in chat
-   - Downloads work for documents
+3. Check database:
+   - Media URLs stored in Supabase
+   - Files available in Supabase storage
 
 ## File Size Limits:
 - Telegram file upload limits apply
