@@ -67,12 +67,6 @@ cd room-telegram-bot
 python run_bot.py
 ```
 
-### 3. Restart the Dashboard
-```bash
-cd room-admin-dashboard
-npm run dev
-```
-
 ---
 
 ## Database Structure

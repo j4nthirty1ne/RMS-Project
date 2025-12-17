@@ -141,14 +141,6 @@ python -m uvicorn room_telegram_bot.api_notify:app --reload --port 8000
 python run_bot.py
 ```
 
-### Start Admin Dashboard
-```bash
-cd room-admin-dashboard
-npm install
-npm run dev
-# Dashboard at http://localhost:3000
-```
-
 ---
 
 ## 📡 API Endpoints
