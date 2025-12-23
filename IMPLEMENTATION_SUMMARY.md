@@ -29,29 +29,6 @@ Your **Room Management System (RMS) Telegram Bot** is now a **two-way communicat
 
 ---
 
-### **2. Admin Dashboard (Next.js)**
-
-#### Two Tabs:
-1. **📋 Reports Tab**
-   - View all user reports in real-time
-   - Display text, photos, and voice messages
-   - Show report type (normal/emergency)
-   - Auto-refresh every 10 seconds
-
-2. **💬 Send Message Tab**
-   - Send notifications, alerts, or fees
-   - Target specific rooms or users
-   - Include amount for fee messages
-   - Track sent/failed count
-
-#### Files:
-- `src/app/page.tsx` - Main dashboard with tabs
-- `src/app/components/AdminSendMessage.tsx` - Message sending component
-- `src/app/api/reports/route.ts` - Fetch reports
-- `src/app/api/notify/route.ts` - Send messages via bot
-
----
-
 ### **3. Supabase Database**
 
 #### Tables Required:
@@ -101,13 +78,11 @@ Your **Room Management System (RMS) Telegram Bot** is now a **two-way communicat
 6. Bot saves to database + sends to admin group
 
 ### Admin Sends Message
-1. Admin opens dashboard → "Send Message" tab
+1. Admin uses bot API endpoint (`POST /send-message`)
 2. Admin selects message type (fee, alert, notification, emergency)
-3. Admin enters room numbers and content
-4. Admin clicks "Send Message"
-5. Dashboard sends to bot API (`POST /send-message`)
-6. Bot delivers to all users in those rooms
-7. Admin sees success count
+3. Admin provides room numbers and content
+4. Bot API delivers to all users in those rooms
+5. Bot API returns success count
 
 ---
 
@@ -122,13 +97,6 @@ SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
 HOST_PHONE=+1-234-567-8900
 ```
 
-### Dashboard (.env.local)
-```
-BOT_API_URL=http://localhost:8000
-SUPABASE_URL=your_supabase_url
-SUPABASE_ANON_KEY=your_anon_key
-```
-
 ---
 
 ## 📦 Running the System
@@ -139,14 +107,6 @@ cd room-telegram-bot
 python -m uvicorn room_telegram_bot.api_notify:app --reload --port 8000
 # Or run the complete bot
 python run_bot.py
-```
-
-### Start Admin Dashboard
-```bash
-cd room-admin-dashboard
-npm install
-npm run dev
-# Dashboard at http://localhost:3000
 ```
 
 ---
@@ -186,19 +146,6 @@ Send message from admin to users.
 
 ---
 
-### Dashboard API
-
-#### GET `/api/reports`
-Fetch all user reports.
-
-#### GET `/api/users`
-Fetch all users.
-
-#### POST `/api/notify`
-Forward message to bot API (proxied endpoint).
-
----
-
 ## 🔄 Data Flow Diagram
 
 ```
@@ -207,20 +154,12 @@ Forward message to bot API (proxied endpoint).
 │   User      │──────────────────────→  Database   │
 │             │                      │   (reports) │
 └─────────────┘                      └─────────────┘
-                                          ↑
-                                          │ (2) Fetch
-                                          │
-┌─────────────────────────────────────────┴───┐
-│         Admin Dashboard (Next.js)           │
-│  - View Reports Tab                         │
-│  - Send Message Tab → API Call              │
-└──────────────────┬──────────────────────────┘
-                   │ (3) Send Message
-                   ↓
-          ┌─────────────────┐
-          │  Bot API Server │
-          │  (FastAPI 8000) │
-          └────────┬────────┘
+                                          
+                   ┌─────────────────┐
+          (2)      │  Bot API Server │      (3)
+    Admin ────────→│  (FastAPI 8000) │─────────→ User
+    Sends          │   Send Message  │  Message
+    Message        └─────────────────┘  Delivery
                    │ (4) Deliver
                    ↓
         ┌──────────────────────┐
@@ -247,7 +186,7 @@ Forward message to bot API (proxied endpoint).
 | Emergency Alert | ✅ | Instant notification to admin group |
 | Admin Messages | ✅ | Fees, alerts, notifications |
 | Targeted Delivery | ✅ | By room number or user ID |
-| Real-time Dashboard | ✅ | Auto-refresh every 10 seconds |
+| API Integration | ✅ | FastAPI server for message delivery |
 | Media Handling | ✅ | Photos and voice messages |
 | Database Integration | ✅ | Supabase PostgreSQL |
 
@@ -259,8 +198,8 @@ Forward message to bot API (proxied endpoint).
 2. **Start bot**: `python run_bot.py`
 3. **Message bot** with `/start`
 4. **Send report**: Text/photo/voice
-5. **Check dashboard**: Report appears in tab
-6. **Send message**: From admin tab
+5. **Check database**: Report appears in Supabase
+6. **Send message**: Use bot API endpoint (`POST /send-message`)
 7. **Check Telegram**: User receives message
 
 ---
@@ -280,12 +219,11 @@ Forward message to bot API (proxied endpoint).
 
 ## 🤝 Integration Notes
 
-Your team's real admin dashboard can:
-- Call `POST /api/notify` to send messages
-- Call `GET /api/reports` to fetch reports
-- Call `GET /api/users` to get user list
-- Customize UI/styling as needed
-- Keep using the same Supabase backend
+Your team's admin system can:
+- Call `POST /send-message` on the bot API to send messages
+- Query Supabase directly to fetch reports and user list
+- Customize integrations as needed
+- Use the same Supabase backend
 
 The bot API server will continue running independently and handle all Telegram communication.
 

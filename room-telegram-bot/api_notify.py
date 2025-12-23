@@ -1,5 +1,5 @@
 """
-API endpoint for admin dashboard to send messages to users via Telegram bot.
+API endpoint for admin system to send messages to users via Telegram bot.
 This allows admins to send fees, alerts, and notifications to rooms/users.
 """
 
